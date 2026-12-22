@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Cumpleaños Mi Amor! 💙💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #2e1a47 0%, #160a2a 55%, #090412 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      perspective: 1200px;
+    }
+
+    /* Estrellas y brillos de fondo */
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 2.2s infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* Contenedor 3D grande de la imagen */
+    .scene-3d {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .scene-3d.hide {
+      opacity: 0;
+      transform: scale(0.2) rotateY(90deg) translateZ(-200px);
+      pointer-events: none;
+    }
+
+    .card-3d-frame {
+      position: relative;
+      width: min(460px, 88vw);
+      padding: 12px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 105, 180, 0.25), rgba(0, 191, 255, 0.25));
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.65),
+        0 0 45px rgba(255, 105, 180, 0.45),
+        0 0 80px rgba(64, 196, 255, 0.3),
+        inset 0 2px 6px rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      animation: float3d 4s ease-in-out infinite;
+    }
+
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+      50% { transform: translateY(-16px) rotateX(2deg) rotateY(-2deg); }
+    }
+
+    .stitch-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 22px;
+      object-fit: cover;
+      filter: contrast(1.06) saturate(1.12);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+      transform: translateZ(35px);
+    }
+
+    /* Brillo holográfico 3D que sigue el cursor */
+    .shine-overlay {
+      position: absolute;
+      inset: 12px;
+      border-radius: 22px;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      mix-blend-mode: overlay;
+      transform: translateZ(40px);
+    }
+
+    .card-3d-frame:hover .shine-overlay {
+      opacity: 1;
+    }
+
+    .click-text {
+      margin-top: 22px;
+      font-size: 1.35rem;
+      font-weight: 600;
+      background: linear-gradient(90deg, rgba(64, 196, 255, 0.35), rgba(255, 64, 129, 0.35));
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 12px 30px;
+      border-radius: 40px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      animation: pulse 1.6s infinite;
+      transform: translateZ(30px);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1) translateZ(30px); }
+      50% { transform: scale(1.06) translateZ(30px); }
+    }
+
+    /* Explosión de corazones */
+    .burst-heart {
+      position: fixed;
+      font-size: 28px;
+      pointer-events: none;
+      z-index: 25;
+      animation: explode 1.9s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.4); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.6) rotate(var(--rot)); }
+    }
+
+    /* Carta 3D en forma de corazón */
+    .heart-card-wrapper {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transform: scale(0.3) rotateY(-90deg);
+      pointer-events: none;
+      transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 15;
+      padding: 16px;
+      perspective: 1200px;
+    }
+
+    .heart-card-wrapper.show {
+      opacity: 1;
+      transform: scale(1) rotateY(0deg);
+      pointer-events: auto;
+    }
+
+    .heart-card {
+      position: relative;
+      width: min(600px, 95vw);
+      aspect-ratio: 1 / 0.95;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform-style: preserve-3d;
+      animation: heartbeat 3s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .heart-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 28px 45px rgba(233, 30, 99, 0.65));
+    }
+
+    .heart-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: 68%;
+      margin-top: -10%;
+      color: #fff;
+      transform: translateZ(35px);
+    }
+
+    .heart-content h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.75rem, 5vw, 2.7rem);
+      margin-bottom: 10px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .heart-content p {
+      font-size: clamp(0.76rem, 2.2vw, 0.98rem);
+      line-height: 1.55;
+      margin-bottom: 10px;
+      font-weight: 400;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.25rem, 3.8vw, 1.8rem);
+      margin-top: 8px;
+      display: block;
+    }
+
+    .close-btn {
+      position: fixed;
+      bottom: 24px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      backdrop-filter: blur(6px);
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tarjeta 3D grande con tu imagen de Stitch y Angel -->
+  <div class="scene-3d" id="stitchBtn">
+    <div class="card-3d-frame" id="card3d">
+      <img src="https://ih1.redbubble.net/image.6050131029.2491/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.webp" alt="Stitch y Angel" class="stitch-photo">
+      <div class="shine-overlay" id="shine"></div>
+    </div>
+    <div class="click-text">¡Tócame, mi amor! 💙💖</div>
+  </div>
+
+  <!-- Carta en forma de corazón -->
+  <div class="heart-card-wrapper" id="heartCard">
+    <div class="heart-card">
+      <svg class="heart-bg-svg" viewBox="0 0 512 460" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff5c8a"/>
+            <stop offset="50%" stop-color="#e91e63"/>
+            <stop offset="100%" stop-color="#ad1457"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#heartGrad)" stroke="#ffd6e0" stroke-width="7"
+          d="M256 445 C256 445 30 300 30 145 C30 65 95 15 165 15 C210 15 245 45 256 75 C267 45 302 15 347 15 C417 15 482 65 482 145 C482 300 256 445 256 445 Z"/>
+      </svg>
+
+      <div class="heart-content">
+        <h1>¡Feliz Cumpleaños, Mi Amor!</h1>
+        <p>
+          Hoy celebro la vida de la persona más hermosa que existe. Gracias por llegar a mi vida, por cada sonrisa, por cada abrazo y por hacer que cada día a tu lado sea increíble.
+        </p>
+        <p>
+          Así como Stitch y Angel, tú y yo hacemos el equipo perfecto. Eres mi persona favorita, mi alegría y todo lo que siempre soñé. Te amo con todo mi corazón y deseo que todos tus sueños se cumplan.
+        </p>
+        <span class="signature">Con todo mi amor, tuyo siempre 💙❤️</span>
+      </div>
+    </div>
+
+    <button class="close-btn" id="closeBtn">Ver stitch de nuevo</button>
+  </div>
+
+  <script>
+    // Estrellas de fondo
+    for (let i = 0; i < 75; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 3.2 + 1;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.left = `${Math.random() * 100}vw`;
+      star.style.top = `${Math.random() * 100}vh`;
+      star.style.animationDelay = `${Math.random() * 2.5}s`;
+      document.body.appendChild(star);
+    }
+
+    const stitchBtn = document.getElementById('stitchBtn');
+    const card3d = document.getElementById('card3d');
+    const shine = document.getElementById('shine');
+    const heartCard = document.getElementById('heartCard');
+    const closeBtn = document.getElementById('closeBtn');
+
+    // Efecto 3D interactivo al mover el mouse
+    card3d.addEventListener('mousemove', (e) => {
+      const rect = card3d.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((y - centerY) / centerY) * -14;
+      const rotateY = ((x - centerX) / centerX) * 14;
+
+      card3d.style.animation = 'none';
+      card3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+      shine.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, rgba(255,255,255,0.45), transparent 55%)`;
+    });
+
+    card3d.addEventListener('mouseleave', () => {
+      card3d.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+      card3d.style.animation = 'float3d 4s ease-in-out infinite';
+    });
+
+    function createHeartBurst(x, y) {
+      const emojis = ['❤️', '💖', '💙', '💕', '✨', '💗', '🦋'];
+      for (let i = 0; i < 32; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'burst-heart';
+        heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        heart.style.left = `${x}px`;
+        heart.style.top = `${y}px`;
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 130 + Math.random() * 250;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        const rot = `${(Math.random() - 0.5) * 360}deg`;
+
+        heart.style.setProperty('--tx', `${tx}px`);
+        heart.style.setProperty('--ty', `${ty}px`);
+        heart.style.setProperty('--rot', rot);
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1900);
+      }
+    }
+
+    stitchBtn.addEventListener('click', () => {
+      const rect = stitchBtn.getBoundingClientRect();
+      createHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      stitchBtn.classList.add('hide');
+
+      setTimeout(() => {
+        heartCard.classList.add('show');
+      }, 300);
+    });
+
+    closeBtn.addEventListener('click', () => {
+      heartCard.classList.remove('show');
+      setTimeout(() => {
+        stitchBtn.classList.remove('hide');
+      }, 400);
+    });
+  </script>
+</body>
+</html>
